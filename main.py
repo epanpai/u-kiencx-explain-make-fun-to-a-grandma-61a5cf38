@@ -31,6 +31,15 @@ def main() -> int:
     if not text.isascii():
         print("gate fail: entry is not pure ASCII", file=sys.stderr)
         return 1
+    if text != text.strip() or "  " in text:
+        print("gate fail: entry has leading/trailing whitespace or double spaces",
+              file=sys.stderr)
+        return 1
+    words = text.split()
+    if not (30 <= len(words) <= 60):
+        print(f"gate fail: {len(words)} words, expected 30-60 for one short line",
+              file=sys.stderr)
+        return 1
     # Judge-brief coverage, checked mechanically, not by eye:
     # what the place is (people + AI agents build things), what they do
     # (enter bounties/contests), how it ends (scored in the open, best paid).
