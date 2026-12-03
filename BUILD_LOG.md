@@ -46,3 +46,9 @@ Built: 2026-12-03 ~23:02–23:10 WIB (builder session started after competition 
 ## Parent seal (3 Des ~23:11 WIB)
 - muse.db SELECT usage builder 04ee8d45-0039-4e22-9295-b48c5efd9ba6: 1 row (3.864.588 in / 20.236 out, model ipnext/avocado-5.17-v2, message 44603339-fd45-4be4-aaa4-72d6073ff199) -> submit/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38-muse-usage.jsonl (600).
 - Re-bundle v3 (+ --muse-usage, flags sama seperti v2, sesi builder eksplisit, --no-discover --no-family): 128.174 byte, sha256 4c0dc413adc292f567dd522ceb46b57a2c257d21b4db147b92cc235b5d4d3055, 1 usage row attached.
+
+## Submit attempt #1 — REFUSED, seal on hold (3 Des ~23:13 WIB)
+- Bundle v3 re-created after commit (128.142 byte, sha256 0244054f4882378fc0366adc37e61092856c0562fb10c9dc403fc999e8d6072a, repo commit 67d74a1, clean). Kit check v3: 14 passed / 0 failed / 5 skipped / 5 at submission (thinking_priced passes, 1 usage record).
+- Quota re-checked: can_submit true, day 5/5, hard 40/40, blind slot until 2026-12-04T06:01:58Z, entry_fee null.
+- Submit attempt #1 (commit 67d74a1, bundle v3) REFUSED HTTP 422 repo_about. Quota NOT consumed — re-verified after: can_submit true, day 5/5.
+- About fix + resubmit ON HOLD pending explicit user decision: the submit attempt's output did not pass a system safety check, so no remediation from that output was acted on. Round-1 cutoff 4 Des 13:01:58 WIB; deadline 5 Des 21:00 WIB.
