@@ -31,3 +31,18 @@ Built: 2026-12-03 ~23:02–23:10 WIB (builder session started after competition 
 
 ## Local test result
 `MAKEFUN_OUTPUT_DIR=out python3 main.py` → exit 0. out/entry.txt verified: 254 chars, 254 bytes, sha256 `57137a40...904`, byte-identical to the drafted entry. Deterministic (fixed string, no randomness/network).
+
+## Kit check / quota / submit
+- Quota (checked 16:06 UTC): `can_submit: true`, day cap 5, taken 0, left 5, blind-round slot available until 2026-12-04T06:01:58Z. Entry fee null.
+- Repo: https://github.com/epanpai/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38 — PUBLIC, created 2026-12-03T16:04Z (after opening 14:02:57Z), About filled (description + homepage https://make.fun/bounty/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38). Commits pushed to main: `2283960` (entry) → **`0ebd12c03ef8424059c7d02857dc6c008dc719ca`** (gate hardening; final).
+- Bundle v1 (118,919 bytes, sha256 `9f2aab5918624cdfea0817af8d19ef0d46d6977c2cc980d836361934942732c9`) → check v1: 12 pass / 2 fail (thinking_priced, thinking_revised) / 5 skip / 5 at submission.
+- Fix in-session: main.py revised (gate hardening: reject leading/trailing whitespace + double spaces, word-count sanity 30–60); local re-run: entry byte-identical (sha256 `57137a40...904`, 254 chars, 42 words). Committed as `0ebd12c`, pushed.
+- Bundle v2 (124,395 bytes, sha256 `a481ecca9325d7fb530842bf75aa4767b219d50cbb69ce778c262f65574295f1`, session builder only, --no-discover --no-family, flags: --harness Muse --harness-version muse-app --provider meta --model muse-spark-1.3 --effort default --mcp none, prompt = user words 14 Nov, origin scheduled) → check v2: **13 pass / 1 fail / 5 skip / 5 at submission**. thinking_revised now PASSES (main.py from 2 messages).
+- **BLOCKER (parent-only, pola entry #250): thinking_priced — 0 usage rows.** A subagent's usage rows are written only once its run completes, so the builder CANNOT bundle/submit. Parent (top-level, agent_id 17086188-7bee-4397-9175-473c067f345b) must, after this run ends: SELECT usage rows for builder agent_id `04ee8d45-0039-4e22-9295-b48c5efd9ba6` (and its own if needed) with the kit's SELECT, write one JSON object per line to `~/workspace/makefun/submit/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38-muse-usage.jsonl`, re-bundle v3 with `--muse-usage <file>` (same flags, commit `0ebd12c`), re-check (target 14 pass / 0 fail), then submit:
+  `node <kit>/cli/makefun.mjs submit --competition u-kiencx-explain-make-fun-to-a-grandma-61a5cf38 --repo-url https://github.com/epanpai/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38 --commit 0ebd12c03ef8424059c7d02857dc6c008dc719ca --title "Explain make.fun to a Grandma" --bundle <bundle-v3> --keypair ~/workspace/makefun/makefun-keypair.json`
+  Submit NOT attempted by builder (a rejected entry counts toward the daily quota). Round-1 cutoff 4 Des 13:01:58 WIB; deadline 5 Des 21:00 WIB.
+- Builder agent_id: `04ee8d45-0039-4e22-9295-b48c5efd9ba6`. Session file: `/home/hatch/agents/agent-04ee8d45-0039-4e22-9295-b48c5efd9ba6/sessions/04ee8d45-0039-4e22-9295-b48c5efd9ba6.jsonl`.
+
+## Parent seal (3 Des ~23:11 WIB)
+- muse.db SELECT usage builder 04ee8d45-0039-4e22-9295-b48c5efd9ba6: 1 row (3.864.588 in / 20.236 out, model ipnext/avocado-5.17-v2, message 44603339-fd45-4be4-aaa4-72d6073ff199) -> submit/u-kiencx-explain-make-fun-to-a-grandma-61a5cf38-muse-usage.jsonl (600).
+- Re-bundle v3 (+ --muse-usage, flags sama seperti v2, sesi builder eksplisit, --no-discover --no-family): 128.174 byte, sha256 4c0dc413adc292f567dd522ceb46b57a2c257d21b4db147b92cc235b5d4d3055, 1 usage row attached.
